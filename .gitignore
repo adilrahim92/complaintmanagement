@@ -1,0 +1,18 @@
+backend_node/node_modules/
+backend_node/.env
+admin_web_panel/node_modules/
+admin_web_panel/dist/
+frontend_flutter/.dart_tool/
+frontend_flutter/.flutter-plugins
+frontend_flutter/.flutter-plugins-dependencies
+frontend_flutter/.packages
+frontend_flutter/build/
+frontend_flutter/.idea/
+
+# Crash dumps / local diagnostics
+*.hprof
+hs_err_pid*.log
+java_pid*.hprof
+
+# Local upload/runtime files
+backend_node/src/uploads/
