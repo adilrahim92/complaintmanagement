@@ -42,7 +42,7 @@ class ProfileScreen extends ConsumerWidget {
                     crossAxisCount: 2,
                     crossAxisSpacing: 12,
                     mainAxisSpacing: 12,
-                    childAspectRatio: 1.8,
+                    mainAxisExtent: 104,
                     children: [
                       ProfileStatTile(label: 'Role', value: user.role),
                       ProfileStatTile(label: 'Department', value: user.departmentName ?? 'N/A'),

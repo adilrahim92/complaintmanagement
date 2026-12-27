@@ -23,7 +23,10 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   }
 
   Future<void> _bootstrap() async {
-    await ref.read(authControllerProvider.notifier).initialize();
+    await Future.wait([
+      ref.read(authControllerProvider.notifier).initialize(),
+      Future<void>.delayed(const Duration(seconds: 5)),
+    ]);
     if (!mounted) return;
     final authState = ref.read(authControllerProvider);
     context.go(authState.isAuthenticated ? '/dashboard' : '/login');
@@ -44,7 +47,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                     color: Colors.white,
                     padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
                     child: Image.asset(
-                      'assets/images/logoiqra.png',
+                      'assets/images/splash_logo.png',
                       height: 96,
                       fit: BoxFit.contain,
                     ),

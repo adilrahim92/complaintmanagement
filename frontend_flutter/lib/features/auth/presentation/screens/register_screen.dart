@@ -47,7 +47,17 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     super.dispose();
   }
 
-  bool get _needsDepartment => _role == 'Department Staff' || _role == 'HOD' || _role == 'Faculty';
+  bool get _needsDepartment => _role == 'Department Staff' || _role == 'HOD';
+
+  void _updateRole(String? value) {
+    final role = value ?? 'Student';
+    setState(() {
+      _role = role;
+      if (!_needsDepartment) {
+        _department = null;
+      }
+    });
+  }
 
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
@@ -65,8 +75,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     if (success) {
       context.go('/dashboard');
     } else {
-      final message = ref.read(authControllerProvider).errorMessage ?? 'Registration failed';
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+      final message = ref.read(authControllerProvider).errorMessage ??
+          'Registration failed';
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
     }
   }
 
@@ -90,7 +102,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               ),
               const AuthHeader(
                 title: 'Create IQRA University Account',
-                subtitle: 'Register with your official university email and the role assigned by IQRA University.',
+                subtitle:
+                    'Register with your official university email and the role assigned by IQRA University.',
               ),
               const SizedBox(height: 28),
               GlassCard(
@@ -101,34 +114,43 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     children: [
                       Text(
                         'University Registration',
-                        style: Theme.of(context).textTheme.titleLarge?.copyWith(color: AppTheme.textPrimary),
+                        style: Theme.of(context)
+                            .textTheme
+                            .titleLarge
+                            ?.copyWith(color: AppTheme.textPrimary),
                       ),
                       const SizedBox(height: 8),
                       Text(
                         'Create a verified IQRA University profile to submit or manage complaints.',
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppTheme.textSecondary),
+                        style: Theme.of(context)
+                            .textTheme
+                            .bodyMedium
+                            ?.copyWith(color: AppTheme.textSecondary),
                       ),
                       const SizedBox(height: 20),
                       CustomTextField(
                         controller: _nameController,
                         label: 'Full Name',
-                        validator: (value) =>
-                            (value == null || value.isEmpty) ? 'Name is required' : null,
+                        validator: (value) => (value == null || value.isEmpty)
+                            ? 'Name is required'
+                            : null,
                       ),
                       const SizedBox(height: 16),
                       CustomTextField(
                         controller: _emailController,
                         label: 'University Email',
                         keyboardType: TextInputType.emailAddress,
-                        validator: (value) =>
-                            (value == null || value.isEmpty) ? 'Email is required' : null,
+                        validator: (value) => (value == null || value.isEmpty)
+                            ? 'Email is required'
+                            : null,
                       ),
                       const SizedBox(height: 16),
                       CustomTextField(
                         controller: _idController,
                         label: 'Roll Number / Employee ID',
-                        validator: (value) =>
-                            (value == null || value.isEmpty) ? 'This field is required' : null,
+                        validator: (value) => (value == null || value.isEmpty)
+                            ? 'This field is required'
+                            : null,
                       ),
                       const SizedBox(height: 16),
                       DropdownButtonFormField<String>(
@@ -136,31 +158,39 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         dropdownColor: Colors.white,
                         decoration: const InputDecoration(labelText: 'Role'),
                         items: _roles
-                            .map((role) => DropdownMenuItem<String>(value: role, child: Text(role)))
+                            .map((role) => DropdownMenuItem<String>(
+                                value: role, child: Text(role)))
                             .toList(),
-                        onChanged: (value) => setState(() => _role = value ?? 'Student'),
+                        onChanged: _updateRole,
                       ),
                       if (_needsDepartment) ...[
                         const SizedBox(height: 16),
                         departmentsAsync.when(
-                          data: (departments) => DropdownButtonFormField<DepartmentModel>(
+                          data: (departments) =>
+                              DropdownButtonFormField<DepartmentModel>(
                             value: _department,
                             dropdownColor: Colors.white,
-                            decoration: const InputDecoration(labelText: 'Department'),
+                            decoration:
+                                const InputDecoration(labelText: 'Department'),
                             items: departments
                                 .map(
-                                  (department) => DropdownMenuItem<DepartmentModel>(
+                                  (department) =>
+                                      DropdownMenuItem<DepartmentModel>(
                                     value: department,
                                     child: Text(department.name),
                                   ),
                                 )
                                 .toList(),
-                            onChanged: (value) => setState(() => _department = value),
+                            onChanged: (value) =>
+                                setState(() => _department = value),
                             validator: (_) =>
-                                _needsDepartment && _department == null ? 'Department is required' : null,
+                                _needsDepartment && _department == null
+                                    ? 'Department is required'
+                                    : null,
                           ),
                           loading: () => const LinearProgressIndicator(),
-                          error: (_, __) => const Text('Failed to load departments'),
+                          error: (_, __) =>
+                              const Text('Failed to load departments'),
                         ),
                       ],
                       const SizedBox(height: 16),
@@ -169,7 +199,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         label: 'Password',
                         obscureText: true,
                         validator: (value) =>
-                            (value == null || value.length < 6) ? 'Minimum 6 characters' : null,
+                            (value == null || value.length < 6)
+                                ? 'Minimum 6 characters'
+                                : null,
                       ),
                       const SizedBox(height: 24),
                       CustomButton(

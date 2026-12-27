@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../features/analytics/presentation/screens/admin_summary_screen.dart';
 import '../features/analytics/presentation/screens/hod_analytics_screen.dart';
@@ -22,7 +23,22 @@ final appRouter = GoRouter(
     ),
     GoRoute(
       path: '/login',
-      builder: (_, __) => const LoginScreen(),
+      pageBuilder: (_, state) => CustomTransitionPage<void>(
+        key: state.pageKey,
+        child: const LoginScreen(),
+        transitionDuration: const Duration(milliseconds: 650),
+        reverseTransitionDuration: const Duration(milliseconds: 450),
+        transitionsBuilder: (_, animation, __, child) => FadeTransition(
+          opacity: animation,
+          child: SlideTransition(
+            position: Tween<Offset>(
+              begin: const Offset(0.08, 0.02),
+              end: Offset.zero,
+            ).animate(CurvedAnimation(parent: animation, curve: Curves.easeInOutCubic)),
+            child: child,
+          ),
+        ),
+      ),
     ),
     GoRoute(
       path: '/register',
@@ -30,7 +46,22 @@ final appRouter = GoRouter(
     ),
     GoRoute(
       path: '/dashboard',
-      builder: (_, __) => const DashboardScreen(),
+      pageBuilder: (_, state) => CustomTransitionPage<void>(
+        key: state.pageKey,
+        child: const DashboardScreen(),
+        transitionDuration: const Duration(milliseconds: 650),
+        reverseTransitionDuration: const Duration(milliseconds: 450),
+        transitionsBuilder: (_, animation, __, child) => FadeTransition(
+          opacity: animation,
+          child: SlideTransition(
+            position: Tween<Offset>(
+              begin: const Offset(0.08, 0.02),
+              end: Offset.zero,
+            ).animate(CurvedAnimation(parent: animation, curve: Curves.easeInOutCubic)),
+            child: child,
+          ),
+        ),
+      ),
     ),
     GoRoute(
       path: '/complaints/create',

@@ -195,8 +195,8 @@ const seedSampleData = async () => {
     });
 
     const itHod = await upsertUser({
-      name: "Sara IT HOD",
-      email: `hod.it@${domain}`,
+      name: "Sara IT",
+      email: `it@${domain}`,
       rollNumberOrEmployeeId: "HOD-IT-01",
       password: "Password123",
       role: ROLES.HOD,

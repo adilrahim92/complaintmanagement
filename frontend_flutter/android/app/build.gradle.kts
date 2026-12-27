@@ -42,3 +42,18 @@ android {
 flutter {
     source = "../.."
 }
+
+tasks.register<Exec>("prepareUsbBackend") {
+    isIgnoreExitValue = true
+    val localAppData = System.getenv("LOCALAPPDATA")
+    val adbPath = if (localAppData.isNullOrBlank()) {
+        "adb"
+    } else {
+        "$localAppData\\Android\\sdk\\platform-tools\\adb.exe"
+    }
+    commandLine(adbPath, "reverse", "tcp:5000", "tcp:5000")
+}
+
+tasks.matching { it.name == "preDebugBuild" }.configureEach {
+    dependsOn("prepareUsbBackend")
+}

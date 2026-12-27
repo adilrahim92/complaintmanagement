@@ -30,16 +30,20 @@ flutter pub get
 
 ## API Base URL
 
-Update `lib/core/constants/app_constants.dart` if your backend runs on a different host.
+The app defaults to `http://127.0.0.1:5000/api`.
 
-- Android emulator: `http://10.0.2.2:5000/api`
-- Physical device: use your machine LAN IP
+- Web/desktop: this points to the backend running on your laptop.
+- Physical Android over USB: run through the USB script so `adb reverse` maps the phone's localhost to the laptop backend.
+- Custom host: pass `--dart-define API_BASE_URL=http://host:5000/api`.
 
-## Run
+## Run On A USB Android Device
 
 ```bash
-flutter run
+cd frontend_flutter
+.\run_usb.ps1
 ```
+
+The USB script checks local MongoDB on `127.0.0.1:27017`, starts the Node backend on `127.0.0.1:5000` if needed, applies `adb reverse tcp:5000 tcp:5000` to connected Android devices, and then runs Flutter. This flow does not need phone Wi-Fi or internet.
 
 ## Important Notes
 
